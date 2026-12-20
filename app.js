@@ -377,7 +377,7 @@ window.addEventListener("error", function (ev) {
 
   // Testi fissi dell'interfaccia presenti in index.html: vengono riscritti nella lingua attiva
   // Numero di versione mostrato in fondo alle Impostazioni: deve essere uguale a CACHE_NAME in service-worker.js
-  const APP_VERSION = 49;
+  const APP_VERSION = 50;
 
   function applyStaticTexts() {
     updateVoiceMissing();
@@ -542,6 +542,7 @@ window.addEventListener("error", function (ev) {
     return div;
   }
 
+  // Tiene in vita la frase in corso: senza questo riferimento alcuni browser la scartano a metà e non avvisano della fine
   let activeUtterance = null;
   let speakResumeTimer = null;
 
@@ -1638,11 +1639,6 @@ ${p.allergies || ""}`;
   document.getElementById("donateBtn").addEventListener("click", () => {
     if (donationsAllowed()) {
       window.open(DONATION_URL, "_blank", "noopener,noreferrer");
-      return;
-    }
-    const details = document.getElementById("donateDetails");
-    if (details) {
-      details.classList.toggle("hidden");
     }
   });
 
@@ -2992,6 +2988,7 @@ VIRGINIA_DATA.registerLanguage(${JSON.stringify(editorLangCode)}, ${body});
     }
     applyButtonTheme();
     if (data.passport && typeof data.passport === "object") {
+      // i vecchi campi msg/ref1/ref2 non si usano più: si scartano
       const { msg: _ignoredMsg, ref1: _ignoredRef1, ref2: _ignoredRef2, ...cleanPassport } = data.passport;
       prefs.passport = { ...prefs.passport, ...cleanPassport };
     }
@@ -3223,33 +3220,6 @@ VIRGINIA_DATA.registerLanguage(${JSON.stringify(editorLangCode)}, ${body});
     if (ok) openSetting();
   });
 
-  function exportConfigFile() {
-    const payload = JSON.stringify({ ...prefs, customLangEdits }, null, 2);
-    const blob = new Blob([payload], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "config.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  const exportConfigBtn = document.getElementById("exportConfigBtn");
-  if (exportConfigBtn) exportConfigBtn.addEventListener("click", () => { sendBackup(); });
-
-  const importConfigBtn = document.getElementById("importConfigBtn");
-  if (importConfigBtn) importConfigBtn.addEventListener("click", () => {
-    document.getElementById("importConfigFile").click();
-  });
-
-  document.getElementById("importConfigFile").addEventListener("change", async (e) => {
-    const file = e.target.files && e.target.files[0];
-    e.target.value = "";
-    if (!file) return;
-    if (await readBackupFile(file)) openSetting();
-  });
   if (navigator.storage && typeof navigator.storage.persist === "function") {
     navigator.storage.persist().catch(() => {});
   }
