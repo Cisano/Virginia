@@ -377,7 +377,7 @@ window.addEventListener("error", function (ev) {
 
   // Testi fissi dell'interfaccia presenti in index.html: vengono riscritti nella lingua attiva
   // Numero di versione mostrato in fondo alle Impostazioni: deve essere uguale a CACHE_NAME in service-worker.js
-  const APP_VERSION = 51;
+  const APP_VERSION = 52;
 
   function applyStaticTexts() {
     updateVoiceMissing();
