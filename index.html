@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1622" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Virginia" />
+  <title>Virginia</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <audio id="bellAudio" src="audio/alarm.mp3" preload="auto"></audio>
+
+  <header class="top-bar">
+    <span id="headerTitle">Virginia</span>
+    <div class="top-controls">
+      <button id="installAppBtn" type="button" class="install-btn hidden">Install app</button>
+      <select id="langSelect" aria-label="Language">
+        <option value="it">Italiano (IT)</option>
+        <option value="en">English (EN)</option>
+        <option value="en-US">English - USA (en-US)</option>
+        <option value="en-AU">English - Australia (en-AU)</option>
+        <option value="es">Español (ES)</option>
+        <option value="es-PE">Español - Perú (es-PE)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="de">Deutsch (DE)</option>
+        <option value="pt">Português (PT)</option>
+        <option value="pt-BR">Português - Brasil (pt-BR)</option>
+        <option value="ro">Română (RO)</option>
+        <option value="hu">Magyar (HU)</option>
+        <option value="pl">Polski (PL)</option>
+        <option value="nb">Norsk Bokmål (NB)</option>
+        <option value="ru">Русский (RU)</option>
+        <option value="uk">Українська (UK)</option>
+        <option value="mk">Македонски (MK)</option>
+        <option value="tr">Türkçe (TR)</option>
+        <option value="ar">العربية (AR)</option>
+        <option value="fa">فارسی (FA)</option>
+        <option value="ur">اردو (UR)</option>
+        <option value="iw">עברית (HE/IW)</option>
+        <option value="hi">हिन्दी (HI)</option>
+        <option value="bn">বাংলা (BN)</option>
+        <option value="ml">മലയാളം (ML)</option>
+        <option value="th">ไทย (TH)</option>
+        <option value="id">Bahasa Indonesia (ID)</option>
+        <option value="zh">中文 (ZH)</option>
+        <option value="ja">日本語 (JA)</option>
+        <option value="ko">한국어 (KO)</option>
+        <option value="vi">Tiếng Việt (VI)</option>
+      </select>
+      <button id="backBtn" type="button" class="back-btn" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+    </div>
+  </header>
+
+  <section id="screenGender" class="screen gender-screen hidden">
+    <div class="gender-panel">
+      <div class="gender-choices">
+        <button id="chooseFemaleBtn" type="button" class="gender-card" data-gender="female" aria-label="Ragazza">
+          <img src="images/avatar_female.png" alt="" draggable="false" />
+        </button>
+        <button id="chooseMaleBtn" type="button" class="gender-card" data-gender="male" aria-label="Ragazzo">
+          <img src="images/avatar_male.png" alt="" draggable="false" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="screenMain" class="screen grid-locked hidden">
+    <div id="grid12" class="grid-12"></div>
+  </main>
+
+  <section id="screenSimple" class="screen grid-locked hidden">
+    <div id="gridSimple" class="grid-6"></div>
+  </section>
+
+  <section id="screenCenter" class="screen grid-locked hidden">
+    <div id="gridCenter" class="grid-6"></div>
+  </section>
+
+  <section id="screenDigit" class="screen digit-screen hidden">
+    <div class="digit-panel">
+      <textarea id="digitInput" rows="3" placeholder="Scrivi qui..."></textarea>
+
+      <div id="onscreenKeyboard" class="digit-keyboard" aria-label="Tastiera"></div>
+
+      <div class="digit-actions">
+        <button id="digitSpeakBtn" type="button" class="digit-big-btn digit-btn-speak" aria-label="Parla per me"><span class="speak-combo-icons" aria-hidden="true"><svg class="action-icon speak-bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a2 2 0 0 1-2 2H7l-4 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg><svg class="action-icon speak-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span></button>
+        <div class="digit-secondary-actions">
+          <button id="digitClearBtn" type="button" class="digit-big-btn digit-btn-clear" aria-label="Pulisci"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+          <button id="digitExitBtn" type="button" class="digit-big-btn digit-btn-back" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenPassport" class="screen hidden">
+    <div class="panel">
+      <div class="passport-top">
+        <button id="passportPhotoBtn" type="button" class="passport-photo-btn" aria-label="Foto"><img id="passportPhoto" src="images/digital.png" alt="" class="passport-photo" /></button>
+        <input id="passportPhotoInput" type="file" accept="image/*" hidden />
+        <button id="passportSpeakBtn" type="button">My name is</button>
+      </div>
+      <div class="passport-fields">
+        <button id="passNameBtn" type="button" data-field="name"></button>
+        <button id="passLastNameBtn" type="button" data-field="lastName"></button>
+        <button id="passDateBtn" type="button" data-field="date"></button>
+        <button id="passAllergiesBtn" type="button" data-field="allergies"></button>
+      </div>
+      <div class="actions">
+        <button id="passSaveExitBtn" type="button" class="passport-save-btn" aria-label="Salva ed esci"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenWhatILike" class="screen hidden">
+    <div id="whatILikeBox" class="panel whatilike-box">
+      <h2 id="whatILikeTitle"></h2>
+
+      <div id="whatILikeListView" class="whatilike-list-view">
+        <div class="whatilike-top-bar">
+          <button id="wlAddBtn" type="button" class="wl-create-btn" aria-label="Crea"><svg class="wl-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+          <button id="wlEditBtn" type="button" class="wl-edit-btn" aria-label="Modifica"><svg class="wl-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+        </div>
+        <div id="whatILikeList" class="whatilike-list"></div>
+        <div class="whatilike-bottom-bar">
+          <button id="wlPlayBtn" type="button" class="wl-speak-btn" aria-label="Parla"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+          <button id="wlListBackBtn" type="button" class="wl-list-back-btn" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+        </div>
+      </div>
+
+      <div id="whatILikeEditor" class="whatilike-editor hidden">
+      <div id="wlToast" class="wl-toast hidden" role="status" aria-live="polite">Frase salvata</div>
+        <input id="whatILikeInput" type="text" class="wl-phrase-input" placeholder="Scrivi una frase..." />
+
+        <div id="wlKeyboard" class="digit-keyboard" aria-label="Tastiera"></div>
+
+        <div id="wlConfirmDeleteBox" class="wl-confirm-box hidden">
+          <div id="wlConfirmDeleteText" class="wl-confirm-text">Vuoi eliminare questa frase?</div>
+          <div class="wl-confirm-actions">
+            <button id="wlConfirmYesBtn" type="button" class="wl-confirm-yes">Sì</button>
+            <button id="wlConfirmNoBtn" type="button" class="wl-confirm-no">No</button>
+          </div>
+        </div>
+
+        <div class="wl-editor-main-actions">
+          <button id="whatILikeConfirmSaveBtn" type="button" class="wl-save-btn" aria-label="Salva"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></button>
+          <button id="wlDeleteBtn" type="button" class="wl-delete-btn" aria-label="Elimina"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+        </div>
+        <button id="whatILikeCancelBtn" type="button" class="wl-back-btn" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenInfo" class="screen hidden">
+    <div class="panel">
+      <pre id="infoText" class="info-pre"></pre>
+      <div class="actions">
+        <button id="infoBackBtn" type="button" class="panel-back-btn" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenSetting" class="screen hidden">
+    <div class="panel">
+      <div id="donateSection" class="setting-row config-box donate-box" data-order="0">
+        <div class="donate-header">
+          <img id="donateIconImg" src="images/gift.png" alt="Dona" class="donate-icon" />
+          <div class="donate-copy">
+            <strong id="lblDonateTitle">Sostieni lo sviluppatore</strong>
+            <small id="descDonateText">Se l'app ti è utile, puoi fare una piccola donazione per supportarne il mantenimento.</small>
+          </div>
+        </div>
+        <div class="actions donate-actions">
+          <button id="donateBtn" type="button" class="donate-btn" aria-label="Dona">Dona</button>
+        </div>
+      </div>
+
+      <div class="setting-row config-box">
+        <div>
+          <strong id="lblReopenGender">Scegli genere</strong>
+          <div class="actions">
+            <button id="settingReopenGenderBtn" type="button" class="gender-combo-btn" aria-label="Scegli genere">
+              <span class="gender-combo-faces" aria-hidden="true">
+                <img src="images/avatar_female.png" alt="" draggable="false" />
+                <img src="images/avatar_male.png" alt="" draggable="false" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box backup-box">
+        <div>
+          <strong id="lblBackup">Copia di sicurezza</strong>
+          <small id="descBackup"></small>
+          <p id="backupInfo" class="backup-info"></p>
+          <div class="actions">
+            <button id="backupSaveBtn" type="button" class="backup-btn"></button>
+            <button id="backupRestoreBtn" type="button" class="backup-btn backup-btn-secondary"></button>
+            <input id="backupRestoreInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box dwell-box">
+        <div>
+          <strong id="lblDwell"></strong>
+          <small id="descDwell"></small>
+          <div class="actions">
+            <button id="dwellToggleBtn" type="button" class="scan-toggle-btn" aria-pressed="false"></button>
+          </div>
+          <div id="dwellSpeedRow" class="voice-pitch-row hidden">
+            <label id="lblDwellSpeed" for="dwellSpeedRange"></label>
+            <div class="voice-pitch-control">
+              <span id="lblDwellFaster" class="voice-pitch-end"></span>
+              <input id="dwellSpeedRange" type="range" min="0.6" max="4" step="0.1" />
+              <span id="lblDwellSlower" class="voice-pitch-end"></span>
+            </div>
+            <strong id="dwellSpeedValue" class="scan-speed-value"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box scan-box">
+        <div>
+          <strong id="lblScan">Scansione</strong>
+          <small id="descScan"></small>
+          <div class="actions">
+            <button id="scanToggleBtn" type="button" class="scan-toggle-btn" aria-pressed="false"></button>
+          </div>
+          <div id="scanSpeedRow" class="voice-pitch-row hidden">
+            <label id="lblScanSpeed" for="scanSpeedRange"></label>
+            <div class="voice-pitch-control">
+              <span id="lblScanFaster" class="voice-pitch-end"></span>
+              <input id="scanSpeedRange" type="range" min="0.8" max="5" step="0.1" />
+              <span id="lblScanSlower" class="voice-pitch-end"></span>
+            </div>
+            <strong id="scanSpeedValue" class="scan-speed-value"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box voice-box">
+        <div>
+          <strong id="lblVoice">Voce</strong>
+          <small id="descVoice"></small>
+          <p id="voiceMissing" class="voice-missing hidden" role="status"></p>
+          <div class="actions">
+            <button id="voiceTestBtn" type="button" class="voice-test-btn"></button>
+          </div>
+          <div class="voice-pitch-row">
+            <label id="lblVoicePitch" for="voicePitchRange"></label>
+            <div class="voice-pitch-control">
+              <span id="lblVoiceLower" class="voice-pitch-end"></span>
+              <input id="voicePitchRange" type="range" min="0.5" max="1.5" step="0.05" />
+              <span id="lblVoiceHigher" class="voice-pitch-end"></span>
+            </div>
+            <button id="voicePitchAutoBtn" type="button" class="voice-auto-btn"></button>
+          </div>
+          <button id="voiceHowToBtn" type="button" class="voice-howto-btn" aria-expanded="false"></button>
+          <div id="voiceHowTo" class="voice-howto hidden">
+            <p id="voiceHowToAndroid"></p>
+            <p id="voiceHowToIphone"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box button-color-box">
+        <div>
+          <strong id="lblButtonColor">Colore pulsanti</strong>
+          <small id="descButtonColor">Seleziona una delle 4 varianti colore per i pulsanti dell'app.</small>
+          <div id="buttonColorSwatches" class="color-swatch-grid" role="radiogroup" aria-labelledby="lblButtonColor">
+            <button type="button" class="color-swatch-card" data-color-theme="blue" aria-label="Blu" aria-pressed="false">
+              <span class="color-swatch-preview swatch-blue" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="color-swatch-card" data-color-theme="pink" aria-label="Rosa" aria-pressed="false">
+              <span class="color-swatch-preview swatch-pink" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="color-swatch-card" data-color-theme="slate-blue" aria-label="Blu-grigio scuro" aria-pressed="false">
+              <span class="color-swatch-preview swatch-slate-blue" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="color-swatch-card" data-color-theme="dusty-rose-gray" aria-label="Rosa-grigio scuro" aria-pressed="false">
+              <span class="color-swatch-preview swatch-dusty-rose-gray" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row config-box">
+        <div>
+          <strong id="lblEditor"></strong>
+          <small id="descEditor"></small>
+          <div class="actions">
+            <button id="openLangEditorBtn" type="button" class="editor-btn">Open Language &amp; Food Editor</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- la vecchia esportazione config.json è sostituita dalla "Copia di sicurezza" -->
+      <input id="importConfigFile" type="file" accept=".json,application/json" class="hidden" />
+
+      <p id="appVersion" class="app-version"></p>
+
+      <div class="actions">
+        <button id="settingBackBtn" type="button" class="panel-back-btn" aria-label="Indietro"><svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenLangEditor" class="screen hidden">
+    <div class="panel editor-panel">
+      <h2>Language &amp; Food/Drink Image Editor</h2>
+      <p class="editor-note">Image overrides apply only to the Food &amp; drinks categories. Uploaded images are stored locally in IndexedDB for immediate use; remember to save files in <code>images/</code> and <code>languages/</code> when sharing with others.</p>
+
+      <div class="editor-toolbar">
+        <label for="edLangSelect">Target language:</label>
+        <select id="edLangSelect"></select>
+        <button id="edNewLangBtn" type="button">+ New language / variant</button>
+        <button id="edExportLangJsBtn" type="button">Export languages/&lt;code&gt;.js</button>
+        <button id="edBackToSettingsBtn" type="button">Back to Settings</button>
+      </div>
+
+      <div id="edNewLangBox" class="editor-card hidden">
+        <h3>Create New Language / Regional Variant</h3>
+        <div class="editor-grid-2">
+          <div class="editor-field">
+            <label for="newLangCode">Code (e.g. es-MX, it-CH)</label>
+            <input id="newLangCode" type="text" placeholder="es-MX" />
+          </div>
+          <div class="editor-field">
+            <label for="newLangLabel">Display Label</label>
+            <input id="newLangLabel" type="text" placeholder="Español - México (es-MX)" />
+          </div>
+          <div class="editor-field">
+            <label for="newLangLocale">TTS Locale</label>
+            <input id="newLangLocale" type="text" placeholder="es-MX" />
+          </div>
+          <div class="editor-field">
+            <label for="newLangFallback">Fallback language</label>
+            <select id="newLangFallback"></select>
+          </div>
+          <div class="editor-field">
+            <label for="newLangBase">Copy base from</label>
+            <select id="newLangBase"></select>
+          </div>
+          <div class="editor-field">
+            <label for="newLangRtl">Text direction</label>
+            <select id="newLangRtl">
+              <option value="false">LTR (Left-to-Right)</option>
+              <option value="true">RTL (Right-to-Left)</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="createLangConfirmBtn" type="button">Create language</button>
+          <button id="createLangCancelBtn" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h3>Language Metadata</h3>
+        <div class="editor-grid-2">
+          <div class="editor-field">
+            <label for="edMetaLabel">Label</label>
+            <input id="edMetaLabel" type="text" />
+          </div>
+          <div class="editor-field">
+            <label for="edMetaLocale">TTS Locale</label>
+            <input id="edMetaLocale" type="text" />
+          </div>
+          <div class="editor-field">
+            <label for="edMetaFallback">Fallback</label>
+            <select id="edMetaFallback"></select>
+          </div>
+          <div class="editor-field">
+            <label for="edMetaRtl">Direction</label>
+            <select id="edMetaRtl">
+              <option value="false">LTR</option>
+              <option value="true">RTL</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h3>Food &amp; Drink Images (Only Food &amp; Drinks can vary)</h3>
+        <div class="editor-toolbar">
+          <input id="edFoodFilter" type="text" placeholder="Filter food or drink..." />
+          <input id="edUploadImageInput" type="file" accept="image/*" class="hidden" />
+          <button id="edUploadImageBtn" type="button">Upload new image (.png/.jpg)</button>
+        </div>
+        <div id="edFoodList" class="editor-list"></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>Translated Strings</h3>
+        <div class="editor-toolbar">
+          <input id="edStringFilter" type="text" placeholder="Search string key or text..." />
+          <select id="edStringScope">
+            <option value="all">All strings</option>
+            <option value="food">Food &amp; drinks (items with country images)</option>
+            <option value="ui">UI &amp; Main buttons</option>
+            <option value="gender">Phrases that vary by gender</option>
+          </select>
+        </div>
+        <div id="edStringsList" class="editor-list"></div>
+      </div>
+
+      <div class="actions">
+        <button id="edSaveAllBtn" type="button" class="install-btn">Save changes</button>
+        <button id="edResetLangBtn" type="button">Reset custom edits for this language</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="speakDialog" class="dialog-backdrop hidden">
+    <div class="dialog-box">
+      <img id="dialogImg" src="" alt="" />
+      <p id="dialogPhrase"></p>
+      <div class="actions">
+        <button id="dialogSpeakBtn" type="button">OK</button>
+        <button id="dialogCancelBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="iosInstallModal" class="ios-install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="ios-install-card">
+      <div class="ios-install-header">
+        <img src="icons/icon-192.png" alt="" class="ios-install-icon" />
+        <strong id="iosInstallTitle">Installa Virginia su iPhone / iPad</strong>
+      </div>
+      <ol class="ios-install-steps">
+        <li>Apri questa pagina in <strong>Safari</strong>.</li>
+        <li>Tocca l'icona <strong>Condividi</strong> (<span aria-hidden="true">⬆️</span> nella barra in basso).</li>
+        <li>Scorri e seleziona <strong>Aggiungi alla schermata Home</strong>.</li>
+        <li>Tocca <strong>Aggiungi</strong> in alto a destra.</li>
+      </ol>
+      <div class="ios-install-actions">
+        <button id="iosInstallDismissBtn" type="button" class="ios-install-secondary">Non mostrare più</button>
+        <button id="iosInstallCloseBtn" type="button" class="install-btn">Ho capito</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="backupAskModal" class="ios-install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="backupAskTitle">
+    <div class="ios-install-card">
+      <div class="ios-install-header">
+        <img src="icons/icon-192.png" alt="" class="ios-install-icon" />
+        <strong id="backupAskTitle"></strong>
+      </div>
+      <p id="backupAskText" class="backup-ask-text"></p>
+      <div class="ios-install-actions">
+        <button id="backupAskLaterBtn" type="button" class="ios-install-secondary"></button>
+        <button id="backupAskSendBtn" type="button" class="install-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="languages/it.js"></script>
+  <script src="languages/en.js"></script>
+  <script src="languages/en-US.js"></script>
+  <script src="languages/en-AU.js"></script>
+  <script src="languages/es.js"></script>
+  <script src="languages/es-PE.js"></script>
+  <script src="languages/fr.js"></script>
+  <script src="languages/de.js"></script>
+  <script src="languages/pt.js"></script>
+  <script src="languages/pt-BR.js"></script>
+  <script src="languages/ro.js"></script>
+  <script src="languages/hu.js"></script>
+  <script src="languages/pl.js"></script>
+  <script src="languages/nb.js"></script>
+  <script src="languages/ru.js"></script>
+  <script src="languages/ar.js"></script>
+  <script src="languages/iw.js"></script>
+  <script src="languages/ml.js"></script>
+  <script src="languages/th.js"></script>
+  <script src="languages/zh.js"></script>
+  <script src="languages/ja.js"></script>
+  <script src="languages/ko.js"></script>
+  <script src="languages/vi.js"></script>
+  <script src="languages/uk.js"></script>
+  <script src="languages/tr.js"></script>
+  <script src="languages/fa.js"></script>
+  <script src="languages/ur.js"></script>
+  <script src="languages/hi.js"></script>
+  <script src="languages/bn.js"></script>
+  <script src="languages/id.js"></script>
+  <script src="languages/mk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

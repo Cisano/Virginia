@@ -1,0 +1,25 @@
+{
+  "name": "Virginia",
+  "short_name": "Virginia",
+  "description": "Simple multilingual Augmentative and Alternative Communication (AAC) web app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#102030",
+  "theme_color": "#0b1622",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
