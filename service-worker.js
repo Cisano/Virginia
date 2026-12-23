@@ -9,7 +9,7 @@
 // 3. Riprodurre l'audio dalla cache anche su Safari/iOS, che chiede i file audio "a pezzi"
 //    (richieste Range): la risposta 206 viene costruita dalla copia in cache.
 
-const CACHE_NAME = "virginia-pwa-v52"; // uguale a APP_VERSION in app.js
+const CACHE_NAME = "virginia-pwa-v53"; // uguale a APP_VERSION in app.js
 
 const LANGUAGE_CODES = [
   "it", "en", "en-US", "en-AU", "es", "es-PE", "fr", "de", "pt", "pt-BR",

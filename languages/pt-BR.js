@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("pt-BR", {
   "fallback": "pt",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Escrever para o autor",
+    "ui_contactDesc": "Encontrou uma frase errada ou mal traduzida? Tem uma sugestão? Escreva para mim: eu leio tudo. O idioma e a versão são acrescentados sozinhos.",
+    "ui_contactBtn": "Escrever uma mensagem",
+    "ui_contactBody": "Escreva aqui a frase a corrigir e como deveria ser:",
     "ui_editorOpen": "Abrir o editor de idiomas",
     "ui_editorDesc": "Para quem traduz: mudar os textos de um idioma, criar variantes regionais e escolher as imagens de comidas e bebidas.",
     "ui_editorTitle": "Editar idiomas e imagens de comida",

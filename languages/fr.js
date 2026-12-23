@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("fr", {
   "fallback": "en",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Écrire à l'auteur",
+    "ui_contactDesc": "Vous avez trouvé une phrase fausse ou mal traduite ? Une suggestion ? Écrivez-moi : je lis tout. La langue et la version sont ajoutées toutes seules.",
+    "ui_contactBtn": "Écrire un message",
+    "ui_contactBody": "Écrivez ici la phrase à corriger et ce qu'elle devrait être :",
     "app_name": "Virginia",
     "textViewIloveYou": "Je t'aime",
     "textViewRingBell": "Sonnez la cloche",

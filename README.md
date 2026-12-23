@@ -62,6 +62,8 @@ Virginia is and will stay free. If it helps you, you can help keep it alive:
 - report mistakes and missing sentences;
 - review the translation in your language;
 - tell people who need it, for example by printing the address for a doctor's office or a hospital ward.
+**Contact.** Found a wrong translation or have a suggestion? Write to **cisano.appdev@gmail.com**, or use "Write to the author" in the app Settings.
+
 **Donations.** Virginia is and will stay free. If it helps you and you want to support its development, you can donate at **https://paypal.me/VirginiaApp**.
 
 **Beware of copies.** The only official Virginia website is **https://cisano.github.io/Virginia/**, and the only donations are the ones listed on this page. Virginia is free: be wary of anyone selling it or asking for money in its name.

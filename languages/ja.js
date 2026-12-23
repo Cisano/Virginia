@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("ja", {
     "food.pasta": "food.noodles"
   },
   "strings": {
+    "ui_contactTitle": "作者に連絡する",
+    "ui_contactDesc": "間違った文や訳のおかしい文を見つけましたか?ご提案はありますか?お気軽にご連絡ください。すべて読んでいます。言語とバージョンは自動で入ります。",
+    "ui_contactBtn": "メッセージを書く",
+    "ui_contactBody": "直してほしい文と、正しい言い方をここに書いてください:",
     "app_name": "Virginia",
     "textViewIloveYou": "大好きです",
     "textViewRingBell": "ベルを鳴らす",

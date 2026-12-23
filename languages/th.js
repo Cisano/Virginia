@@ -11,6 +11,10 @@ VIRGINIA_DATA.registerLanguage("th", {
     "food.eggs": "food.thaiOmelet"
   },
   "strings": {
+    "ui_contactTitle": "เขียนถึงผู้พัฒนา",
+    "ui_contactDesc": "พบประโยคที่ผิดหรือแปลไม่ดีใช่ไหม มีข้อเสนอแนะไหม เขียนถึงผมได้ ผมอ่านทุกข้อความ ภาษาและรุ่นจะถูกเพิ่มให้เอง",
+    "ui_contactBtn": "เขียนข้อความ",
+    "ui_contactBody": "เขียนประโยคที่ต้องแก้ไขและควรเป็นอย่างไรที่นี่:",
     "app_name": "Virginia",
     "textViewIloveYou": { "m": "ผมรักคุณครับ", "f": "ฉันรักคุณค่ะ" },
     "textViewSimpleMode": "รูปแบบพื้นฐาน",

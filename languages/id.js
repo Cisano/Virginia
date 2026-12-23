@@ -10,6 +10,10 @@ VIRGINIA_DATA.registerLanguage("id", {
     "food.fruit": "food.fruitThai"
   },
   "strings": {
+    "ui_contactTitle": "Tulis kepada pembuat",
+    "ui_contactDesc": "Menemukan kalimat yang salah atau terjemahannya kurang baik? Punya saran? Tulis kepada saya: saya membaca semuanya. Bahasa dan versi ditambahkan dengan sendirinya.",
+    "ui_contactBtn": "Tulis pesan",
+    "ui_contactBody": "Tulis di sini kalimat yang perlu diperbaiki dan seharusnya bagaimana:",
     "app_name": "Virginia",
     "textViewIloveYou": "Aku sayang kamu",
     "textViewRingBell": "Bunyikan bel",

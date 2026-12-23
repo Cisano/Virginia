@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("hu", {
   "fallback": "en",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Írjon a szerzőnek",
+    "ui_contactDesc": "Hibás vagy rosszul fordított mondatot talált? Van egy javaslata? Írjon nekem: mindent elolvasok. A nyelv és a változat magától bekerül.",
+    "ui_contactBtn": "Üzenet írása",
+    "ui_contactBody": "Írja ide a javítandó mondatot, és hogy hogyan kellene szólnia:",
     "app_name": "Virginia",
     "textViewIloveYou": "Szeretlek",
     "textViewRingBell": "Csengetnek",

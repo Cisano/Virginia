@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("fa", {
     "food.fruit": "food.fruitMiddleEast"
   },
   "strings": {
+    "ui_contactTitle": "به نویسنده بنویسید",
+    "ui_contactDesc": "جمله‌ای اشتباه یا بد ترجمه‌شده پیدا کرده‌اید؟ پیشنهادی دارید؟ برایم بنویسید: همه را می‌خوانم. زبان و نسخه خودبه‌خود اضافه می‌شوند.",
+    "ui_contactBtn": "نوشتن پیام",
+    "ui_contactBody": "جمله‌ای را که باید اصلاح شود و شکل درستش را اینجا بنویسید:",
     "app_name": "Virginia",
     "textViewIloveYou": "دوستت دارم",
     "textViewRingBell": "زنگ را بزن",

@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("tr", {
     "food.fruit": "food.fruitMiddleEast"
   },
   "strings": {
+    "ui_contactTitle": "Yazara yazın",
+    "ui_contactDesc": "Yanlış ya da kötü çevrilmiş bir cümle mi buldunuz? Bir öneriniz mi var? Bana yazın: hepsini okurum. Dil ve sürüm kendiliğinden eklenir.",
+    "ui_contactBtn": "Mesaj yaz",
+    "ui_contactBody": "Düzeltilecek cümleyi ve nasıl olması gerektiğini buraya yazın:",
     "app_name": "Virginia",
     "textViewIloveYou": "Seni seviyorum",
     "textViewRingBell": "Zili çal",

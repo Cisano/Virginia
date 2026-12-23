@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("bn", {
     "food.fruit": "food.fruitKerala"
   },
   "strings": {
+    "ui_contactTitle": "লেখককে লিখুন",
+    "ui_contactDesc": "কোনো ভুল বা খারাপ অনুবাদ হওয়া বাক্য পেয়েছেন? কোনো পরামর্শ আছে? আমাকে লিখুন: আমি সব পড়ি। ভাষা আর সংস্করণ নিজে থেকেই যুক্ত হয়।",
+    "ui_contactBtn": "বার্তা লিখুন",
+    "ui_contactBody": "যে বাক্য ঠিক করতে হবে আর সেটি কেমন হওয়া উচিত, এখানে লিখুন:",
     "app_name": "Virginia",
     "textViewIloveYou": "আমি তোমাকে ভালোবাসি",
     "textViewRingBell": "ঘণ্টা বাজাও",

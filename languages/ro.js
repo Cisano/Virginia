@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("ro", {
   "fallback": "en",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Scrie-i autorului",
+    "ui_contactDesc": "Ai găsit o frază greșită sau tradusă prost? Ai o sugestie? Scrie-mi: citesc tot. Limba și versiunea se adaugă singure.",
+    "ui_contactBtn": "Scrie un mesaj",
+    "ui_contactBody": "Scrie aici fraza de corectat și cum ar trebui să fie:",
     "textViewIloveYou": "Te iubesc",
     "textViewRingBell": "Suna cineva",
     "textViewCommunicationCenter": "Centru de comunicare",

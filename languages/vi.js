@@ -10,6 +10,10 @@ VIRGINIA_DATA.registerLanguage("vi", {
     "food.pasta": "food.noodles"
   },
   "strings": {
+    "ui_contactTitle": "Viết cho tác giả",
+    "ui_contactDesc": "Bạn thấy một câu sai hoặc dịch chưa tốt? Bạn có góp ý? Hãy viết cho tôi: tôi đọc hết. Ngôn ngữ và phiên bản sẽ tự được thêm vào.",
+    "ui_contactBtn": "Viết tin nhắn",
+    "ui_contactBody": "Hãy viết ở đây câu cần sửa và câu đúng nên là gì:",
     "app_name": "Virginia",
     "textViewIloveYou": "Tôi thương bạn",
     "textViewRingBell": "Bấm chuông",

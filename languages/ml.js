@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("ml", {
     "food.fruit": "food.fruitKerala"
   },
   "strings": {
+    "ui_contactTitle": "രചയിതാവിന് എഴുതുക",
+    "ui_contactDesc": "തെറ്റായതോ മോശമായി വിവർത്തനം ചെയ്തതോ ആയ ഒരു വാക്യം കണ്ടോ? എന്തെങ്കിലും നിർദ്ദേശമുണ്ടോ? എനിക്ക് എഴുതുക: ഞാൻ എല്ലാം വായിക്കും. ഭാഷയും പതിപ്പും സ്വയം ചേർക്കപ്പെടും.",
+    "ui_contactBtn": "സന്ദേശം എഴുതുക",
+    "ui_contactBody": "തിരുത്തേണ്ട വാക്യവും അത് എങ്ങനെയായിരിക്കണമെന്നും ഇവിടെ എഴുതുക:",
     "app_name": "വിർജീനിയ",
     "textViewIloveYou": "നിന്നെ എനിക്ക് ഇഷ്ടമാണ്",
     "textViewRingBell": "മണി അടിക്കുക",

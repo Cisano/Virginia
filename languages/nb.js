@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("nb", {
   "fallback": "en",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Skriv til forfatteren",
+    "ui_contactDesc": "Har du funnet en feil eller dårlig oversatt setning? Har du et forslag? Skriv til meg: jeg leser alt. Språk og versjon legges til av seg selv.",
+    "ui_contactBtn": "Skriv en melding",
+    "ui_contactBody": "Skriv her setningen som skal rettes, og hvordan den burde være:",
     "app_name": "Virginia",
     "textViewIloveYou": "Jeg er glad i deg",
     "textViewRingBell": "Ringe i bjellen",

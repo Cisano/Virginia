@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("ar", {
     "food.fruit": "food.fruitMiddleEast"
   },
   "strings": {
+    "ui_contactTitle": "راسل المؤلف",
+    "ui_contactDesc": "هل وجدت جملة خاطئة أو مترجمة ترجمة سيئة؟ هل لديك اقتراح؟ راسلني: أقرأ كل شيء. تُضاف اللغة والإصدار تلقائيًا.",
+    "ui_contactBtn": "اكتب رسالة",
+    "ui_contactBody": "اكتب هنا الجملة التي يجب تصحيحها وكيف ينبغي أن تكون:",
     "app_name": "Virginia",
     "textViewIloveYou": "احبك",
     "textViewRingBell": "دق الجرس",

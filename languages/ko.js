@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("ko", {
     "food.pasta": "food.noodles"
   },
   "strings": {
+    "ui_contactTitle": "만든 사람에게 쓰기",
+    "ui_contactDesc": "틀리거나 어색하게 번역된 문장을 찾으셨나요? 제안이 있으신가요? 저에게 써 주세요. 모두 읽습니다. 언어와 버전은 저절로 들어갑니다.",
+    "ui_contactBtn": "메시지 쓰기",
+    "ui_contactBody": "고쳐야 할 문장과 올바른 표현을 여기에 써 주세요:",
     "app_name": "Virginia",
     "textViewIloveYou": "사랑해요",
     "textViewRingBell": "벨 울리기",

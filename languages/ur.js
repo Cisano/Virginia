@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("ur", {
     "food.fruit": "food.fruitIndia"
   },
   "strings": {
+    "ui_contactTitle": "مصنف کو لکھیں",
+    "ui_contactDesc": "کوئی غلط یا بُرا ترجمہ شدہ جملہ ملا؟ کوئی مشورہ ہے؟ مجھے لکھیں: میں سب پڑھتا ہوں۔ زبان اور ورژن خود بخود شامل ہو جاتے ہیں۔",
+    "ui_contactBtn": "پیغام لکھیں",
+    "ui_contactBody": "درست کرنے والا جملہ اور اس کی صحیح صورت یہاں لکھیں:",
     "app_name": "Virginia",
     "textViewIloveYou": "مجھے تم سے پیار ہے",
     "textViewRingBell": "گھنٹی بجاؤ",

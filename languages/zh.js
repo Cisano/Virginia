@@ -10,6 +10,10 @@ VIRGINIA_DATA.registerLanguage("zh", {
     "food.pasta": "food.noodles"
   },
   "strings": {
+    "ui_contactTitle": "给作者写信",
+    "ui_contactDesc": "发现说错或翻译不好的句子?有建议?请写信给我:我会认真阅读每一封。语言和版本会自动加上。",
+    "ui_contactBtn": "写信",
+    "ui_contactBody": "请在这里写下需要更正的句子,以及正确的说法:",
     "app_name": "Virginia",
     "textViewIloveYou": "我爱你",
     "textViewRingBell": "请摇铃",

@@ -62,6 +62,8 @@ Virginia è e resterà gratuita. Se ti è utile, puoi aiutare a mantenerla viva:
 - segnalando errori e frasi che mancano;
 - rivedendo le traduzioni nella tua lingua;
 - facendola conoscere a chi ne ha bisogno, per esempio stampando l'indirizzo per uno studio medico o un reparto.
+**Contatti.** Hai trovato una traduzione sbagliata o hai un consiglio? Scrivi a **cisano.appdev@gmail.com**, oppure usa "Scrivi all'autore" nelle Impostazioni della app.
+
 **Donazioni.** Virginia è e resterà gratuita. Se ti è utile e vuoi sostenerne lo sviluppo, puoi fare una donazione su **https://paypal.me/VirginiaApp**.
 
 **Attenzione alle copie.** L'unico sito ufficiale di Virginia è **https://cisano.github.io/Virginia/** e le uniche donazioni sono quelle indicate in questa pagina. Virginia è gratuita: diffida di chi la presenta a pagamento o chiede soldi a suo nome.

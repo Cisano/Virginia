@@ -377,7 +377,7 @@ window.addEventListener("error", function (ev) {
 
   // Testi fissi dell'interfaccia presenti in index.html: vengono riscritti nella lingua attiva
   // Numero di versione mostrato in fondo alle Impostazioni: deve essere uguale a CACHE_NAME in service-worker.js
-  const APP_VERSION = 52;
+  const APP_VERSION = 53;
 
   function applyStaticTexts() {
     updateVoiceMissing();
@@ -423,6 +423,17 @@ window.addEventListener("error", function (ev) {
     setText("backupSaveBtn", "ui_backupSave");
     setText("backupRestoreBtn", "ui_backupRestore");
     if (typeof refreshBackupUi === "function") refreshBackupUi();
+    setText("lblContact", "ui_contactTitle");
+    setText("descContact", "ui_contactDesc");
+    setText("contactBtn", "ui_contactBtn");
+    // Scrivi all'autore: la posta si apre con lingua e versione già scritte nell'oggetto
+    const contact = document.getElementById("contactBtn");
+    if (contact) {
+      const sel = document.getElementById("langSelect");
+      const langName = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "";
+      const subject = `Virginia – ${langName} (v${APP_VERSION})`;
+      contact.href = `mailto:cisano.appdev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(tr("ui_contactBody") + "\n\n")}`;
+    }
     setText("lblDwell", "ui_dwellTitle");
     setText("descDwell", "ui_dwellDesc");
     setText("lblDwellSpeed", "ui_dwellTime");
@@ -3208,6 +3219,8 @@ VIRGINIA_DATA.registerLanguage(${JSON.stringify(editorLangCode)}, ${body});
     closeBackupAsk();
   });
   document.getElementById("backupSaveBtn").addEventListener("click", () => { sendBackup(); });
+
+
   document.getElementById("backupRestoreBtn").addEventListener("click", () => {
     document.getElementById("backupRestoreInput").click();
   });

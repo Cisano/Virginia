@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("iw", {
     "food.fruit": "food.fruitMiddleEast"
   },
   "strings": {
+    "ui_contactTitle": "כתבו למפתח",
+    "ui_contactDesc": "מצאתם משפט שגוי או מתורגם גרוע? יש לכם הצעה? כתבו לי: אני קורא הכול. השפה והגרסה נוספות מעצמן.",
+    "ui_contactBtn": "כתיבת הודעה",
+    "ui_contactBody": "כתבו כאן את המשפט שצריך לתקן ואיך הוא צריך להיות:",
     "app_name": "Virginia",
     "textViewIloveYou": { "m": "אני אוהב אותך", "f": "אני אוהבת אותך" },
     "textViewSimpleMode": "מצב בסיסי",

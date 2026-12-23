@@ -1563,3 +1563,7 @@ body.scanning .tile:not(.scan-focus) {
 #backBtn { position: relative; }
 @property --dwell-p { syntax: "<number>"; inherits: false; initial-value: 0; }
 @keyframes dwell-fill { from { --dwell-p: 0; } to { --dwell-p: 1; } }
+
+/* indirizzo visibile e copiabile, per chi non ha un programma di posta */
+.contact-address { display: block; margin-top: 6px; font-weight: 600; user-select: text; -webkit-user-select: text; }
+.contact-btn { display: inline-block; text-decoration: none; padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: 1rem; touch-action: manipulation; }

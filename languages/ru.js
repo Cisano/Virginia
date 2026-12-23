@@ -7,6 +7,10 @@ VIRGINIA_DATA.registerLanguage("ru", {
   "fallback": "en",
   "imageVariants": {},
   "strings": {
+    "ui_contactTitle": "Написать автору",
+    "ui_contactDesc": "Нашли неверную или плохо переведённую фразу? Есть предложение? Напишите мне: я читаю всё. Язык и версия добавятся сами.",
+    "ui_contactBtn": "Написать сообщение",
+    "ui_contactBody": "Напишите здесь фразу, которую нужно исправить, и как она должна звучать:",
     "app_name": "Virginia",
     "textViewIloveYou": "Я люблю тебя",
     "textViewRingBell": "Позвонить в звонок",

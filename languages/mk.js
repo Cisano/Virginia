@@ -9,6 +9,10 @@ VIRGINIA_DATA.registerLanguage("mk", {
 
   },
   "strings": {
+    "ui_contactTitle": "Пишете му на авторот",
+    "ui_contactDesc": "Најдовте погрешна или лошо преведена реченица? Имате предлог? Пишете ми: читам сè. Јазикот и верзијата се додаваат сами.",
+    "ui_contactBtn": "Напиши порака",
+    "ui_contactBody": "Напишете ја тука реченицата што треба да се поправи и како треба да гласи:",
     "app_name": "Virginia",
     "textViewIloveYou": "Те сакам",
     "textViewRingBell": "Ѕвони",
